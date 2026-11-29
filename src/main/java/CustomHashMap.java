@@ -29,15 +29,17 @@ public class CustomHashMap<K, V> {
         return Math.floorMod(key.hashCode(), buckets.length);
     }
 
-    public void put(K key, V value) {
+    public V put(K key, V value) {
         if (key == null) {
             if (nullKeyNode == null) {
                 nullKeyNode = new Node<>(null, value, null);
                 size++;
-            } else {
-                nullKeyNode.value = value;
+                return null;
             }
-            return;
+
+            V previousValue = nullKeyNode.value;
+            nullKeyNode.value = value;
+            return previousValue;
         }
 
         int index = getIndex(key);
@@ -45,8 +47,9 @@ public class CustomHashMap<K, V> {
 
         while (current != null) {
             if (current.key.equals(key)) {
+                V previousValue = current.value;
                 current.value = value;
-                return;
+                return previousValue;
             }
             current = current.next;
         }
@@ -58,6 +61,8 @@ public class CustomHashMap<K, V> {
         if ((float) size / buckets.length > LOAD_FACTOR) {
             resize();
         }
+
+        return null;
     }
 
     public V get(K key) {
