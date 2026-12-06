@@ -1,0 +1,16 @@
+src/main/resources/hibernate-local.cfg.xml
+
+target/
+
+.env
+.env.*
+
+.idea/
+*.iml
+out/
+
+*.log
+logs/
+
+.DS_Store
+Thumbs.db
