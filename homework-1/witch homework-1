@@ -1,0 +1,15 @@
+* [33mb72c557[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mhomework-2[m[33m, [m[1;31morigin/homework-2[m[33m)[m Remove accidentally added homework-2
+* [33mc476a45[m Add homework 2 - Hibernate User Service
+* [33m3697693[m[33m ([m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m, [m[1;32mmain[m[33m)[m update readme
+*   [33m6633733[m Merge branch 'feature/custom-hashmap-base'
+[32m|[m[33m\[m  
+[32m|[m * [33m11b5f74[m[33m ([m[1;31morigin/feature/custom-hashmap-base[m[33m, [m[1;32mfeature/custom-hashmap-base[m[33m)[m add resizing and other sorts of things
+[32m|[m * [33m56ee3f2[m implement basic custom hashmap
+* [33m|[m   [33mb1ebbf0[m Merge pull request #1 from UskorevD/feature/readme-update
+[33m|[m[35m\[m [33m\[m  
+[33m|[m [35m|[m[33m/[m  
+[33m|[m[33m/[m[35m|[m   
+[33m|[m * [33m0489515[m[33m ([m[1;31morigin/feature/readme-update[m[33m)[m add about git to readme
+[33m|[m * [33mda732f3[m update readme
+[33m|[m[33m/[m  
+* [33m98ff87e[m maven added
