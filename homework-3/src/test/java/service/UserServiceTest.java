@@ -59,7 +59,6 @@ class UserServiceTest {
 
     @Test
     void create_shouldReturnUserFromDAO() {
-        // Arrange
         User user = new User();
         User savedUser = new User();
 
