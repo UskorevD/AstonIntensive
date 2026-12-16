@@ -8,13 +8,25 @@ import org.hibernate.Transaction;
 import java.util.List;
 import java.util.Optional;
 
+import org.hibernate.SessionFactory;
+
 public class UserDAOImpl implements UserDAO {
+
+    private final SessionFactory sessionFactory;
+
+    public UserDAOImpl() {
+        this(HibernateUtil.getSessionFactory());
+    }
+
+    public UserDAOImpl(SessionFactory sessionFactory) {
+        this.sessionFactory = sessionFactory;
+    }
 
     @Override
     public User create(User user) {
         Transaction transaction = null;
 
-        try (Session session = HibernateUtil.getSessionFactory().openSession()) {
+        try (Session session = sessionFactory.openSession()) {
             transaction = session.beginTransaction();
             session.persist(user);
             transaction.commit();
@@ -27,14 +39,14 @@ public class UserDAOImpl implements UserDAO {
 
     @Override
     public Optional<User> findById(Long id) {
-        try (Session session = HibernateUtil.getSessionFactory().openSession()) {
+        try (Session session = sessionFactory.openSession()) {
             return Optional.ofNullable(session.find(User.class, id));
         }
     }
 
     @Override
     public List<User> findAll() {
-        try (Session session = HibernateUtil.getSessionFactory().openSession()) {
+        try (Session session = sessionFactory.openSession()) {
             return session.createQuery("FROM User", User.class).getResultList();
         }
     }
@@ -43,7 +55,7 @@ public class UserDAOImpl implements UserDAO {
     public User update(User user) {
         Transaction transaction = null;
 
-        try (Session session = HibernateUtil.getSessionFactory().openSession()) {
+        try (Session session = sessionFactory.openSession()) {
             transaction = session.beginTransaction();
 
             User existingUser = session.find(User.class, user.getId());
@@ -71,7 +83,7 @@ public class UserDAOImpl implements UserDAO {
     public boolean deleteById(Long id) {
         Transaction transaction = null;
 
-        try (Session session = HibernateUtil.getSessionFactory().openSession()) {
+        try (Session session = sessionFactory.openSession()) {
             transaction = session.beginTransaction();
 
             User user = session.find(User.class, id);
